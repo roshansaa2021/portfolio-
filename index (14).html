@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roshan Sah — Full-Stack Developer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+/* ============================================================
+   style.css — Roshan Sah Portfolio
+   Sections:
+     1.  Design Tokens (CSS Variables)
+     2.  Reset & Base
+     3.  Custom Cursor
+     4.  Noise Overlay
+     5.  Grid Background
+     6.  Decorative Orbs
+     7.  Navigation
+     8.  Layout Utilities
+     9.  Hero Section
+     10. Marquee Strip
+     11. About Section
+     12. Education Card
+     13. Timeline (Experience)
+     14. Skills Section
+     15. Coding Banner
+     16. Certifications
+     17. Projects Section
+     18. Contact Section
+     19. Footer
+     20. Scroll Reveal Animations
+     21. Mobile Nav Drawer
+     22. Responsive Breakpoints
+   ============================================================ */
+
+
+/* ── 1. Design Tokens ── */
+:root {
+  --bg:           #050810;
+  --surface:      #0b0f1a;
+  --surface2:     #111827;
+  --border:       rgba(255, 255, 255, 0.07);
+  --border-glow:  rgba(0, 255, 180, 0.3);
+
+  --accent:       #00ffb4;   /* neon mint — primary highlight   */
+  --accent2:      #7b5ea7;   /* soft violet — secondary         */
+  --accent3:      #ff6b35;   /* warm coral — used sparingly     */
+
+  --text:         #e8eaf0;
+  --text-muted:   #6b7280;
+  --text-dim:     #374151;
+
+  --font-display: 'Syne', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --font-body:    'Inter', sans-serif;
+
+  --radius:       12px;
+  --radius-lg:    24px;
+  --glow:         0 0 40px rgba(0, 255, 180, 0.15);
+}
+
+
+/* ── 2. Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  cursor: none; /* replaced by custom JS cursor */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a   { color: inherit; text-decoration: none; }
+ul  { list-style: none; }
+
+/* Always show pointer on interactive elements
+   (overrides the global cursor:none above) */
+a, button, [role="button"] { cursor: pointer !important; }
+
+
+/* ── 3. Custom Cursor ── */
+#cursor-dot,
+#cursor-ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.3s;
+}
+
+#cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+}
+
+#cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(0, 255, 180, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.25s, height 0.25s, border-color 0.25s;
+}
+
+
+/* ── 4. Noise Overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+
+/* ── 5. Grid Background ── */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 180, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 180, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+}
+
+
+/* ── 6. Decorative Orbs ── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-1 { width: 600px; height: 600px; background: var(--accent);  top: -200px; right: -100px; }
+.orb-2 { width: 500px; height: 500px; background: var(--accent2); bottom: 0;   left: -150px; }
+.orb-3 { width: 300px; height: 300px; background: var(--accent3); top: 50%;    left: 40%;   opacity: 0.08; }
+
+
+/* ── 7. Navigation ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(5, 8, 16, 0.7);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.5px;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.25s;
+}
+
+/* Underline indicator */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active          { color: var(--text); }
+
+.nav-links a:hover::after,
+.nav-links a.active::after   { transform: scaleX(1); }
+
+/* "Hire Me" button */
+.nav-cta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 9px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.nav-cta:hover {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: var(--glow);
+}
+
+/* Hamburger — shown only on mobile */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer !important;
+  padding: 8px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+.nav-hamburger:hover { border-color: var(--accent); }
+
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+
+/* ── 8. Layout Utilities ── */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+section { padding: 120px 0; }
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Eyebrow label used before each section heading */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+
+/* ── 9. Hero Section ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 100px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 64px;
+  align-items: center;
+}
+
+/* "Open to opportunities" pill */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 255, 180, 0.08);
+  border: 1px solid rgba(0, 255, 180, 0.2);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  margin-bottom: 28px;
+  letter-spacing: 0.05em;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* Main heading */
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.hero-title .name {
+  display: block;
+  background: linear-gradient(135deg, #fff 40%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-title .role {
+  display: block;
+  font-size: 0.48em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  -webkit-text-fill-color: var(--text-muted);
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+/* CTA button row */
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: 8px;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(0, 255, 180, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: border-color 0.3s, background 0.3s, transform 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: rgba(0, 255, 180, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Stats row */
+.hero-stats { display: flex; gap: 40px; }
+.stat       { display: flex; flex-direction: column; }
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+/* Right column — floating code card */
+.hero-visual { position: relative; }
+
+.code-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5), var(--glow);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+
+/* macOS-style window chrome */
+.code-card-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 20px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+
+.code-card-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* Syntax-highlighted snippet */
+.code-card-body {
+  padding: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 2;
+  color: #8892a4;
+}
+
+.code-card-body .kw  { color: #c792ea; }
+.code-card-body .fn  { color: #82aaff; }
+.code-card-body .str { color: var(--accent); }
+.code-card-body .cm  { color: #4a5568; }
+.code-card-body .num { color: #f78c6c; }
+
+/* Floating badge beneath the code card */
+.hero-badge {
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  background: var(--surface2);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  box-shadow: var(--glow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: float 6s ease-in-out 1s infinite;
+}
+
+
+/* ── 10. Marquee Strip ── */
+.marquee-section {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 36px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.marquee-item::before {
+  content: '◆';
+  color: var(--accent);
+  font-size: 0.5rem;
+}
+
+
+/* ── 11. About Section ── */
+#about .about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+}
+
+.about-heading .hl { color: var(--accent); }
+
+.about-body {
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+/* Skill chips */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.skill-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: rgba(0, 255, 180, 0.07);
+  border: 1px solid rgba(0, 255, 180, 0.2);
+  border-radius: 6px;
+  padding: 6px 14px;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.skill-chip:hover {
+  background: rgba(0, 255, 180, 0.14);
+  box-shadow: 0 0 16px rgba(0, 255, 180, 0.15);
+}
+
+
+/* ── 12. Education Card ── */
+.edu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left accent bar */
+.edu-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+}
+
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.edu-uni {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.edu-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.edu-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.edu-badge.cgpa {
+  background: rgba(0, 255, 180, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(0, 255, 180, 0.2);
+}
+
+.edu-badge.loc {
+  background: rgba(123, 94, 167, 0.1);
+  color: var(--accent2);
+  border: 1px solid rgba(123, 94, 167, 0.2);
+}
+
+
+/* ── 13. Timeline (Experience) ── */
+.timeline { display: flex; flex-direction: column; }
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 36px 28px;
+  border-left: 1px solid var(--border);
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+/* Glowing dot on the timeline line */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -5px; top: 6px;
+  width: 9px; height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.timeline-role {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.timeline-company {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.timeline-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+.timeline-desc li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 4px;
+}
+
+.timeline-desc li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+
+
+/* ── 14. Skills Section ── */
+#skills {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-header  { text-align: center; margin-bottom: 72px; }
+
+.skills-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.skill-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-6px);
+  box-shadow: var(--glow);
+}
+
+.skill-card-icon { font-size: 1.8rem; margin-bottom: 12px; }
+.skill-card-name { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+.skill-card-sub  { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 16px; }
+
+/* Animated progress bar */
+.skill-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 100px;
+  transform: scaleX(0);       /* starts at 0 — animated by JS */
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ── 15. Coding Stats Banner ── */
+.coding-banner {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.coding-banner-icon { font-size: 2.2rem; }
+
+.coding-banner-text h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.coding-banner-text p { font-size: 0.88rem; color: var(--text-muted); }
+
+.coding-platforms {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.platform-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+
+/* ── 16. Certifications ── */
+#certifications { padding: 80px 0; }
+
+.certs-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 40px;
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.cert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.cert-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-4px);
+}
+
+.cert-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: rgba(0, 255, 180, 0.1);
+  border: 1px solid rgba(0, 255, 180, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.cert-body h4 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.cert-body p {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+
+/* ── 17. Projects Section ── */
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.projects-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.view-all-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: gap 0.25s;
+}
+
+.view-all-link:hover { gap: 12px; }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), var(--glow);
+}
+
+/* Featured card spans 2 of 3 columns */
+.project-card.featured        { grid-column: span 2; }
+.project-card-preview         { height: 200px; overflow: hidden; position: relative; }
+.project-card.featured
+  .project-card-preview        { height: 260px; }
+
+/* CSS-art preview backgrounds */
+.preview-bg { width: 100%; height: 100%; position: relative; overflow: hidden; }
+.preview-bg.p1 { background: linear-gradient(135deg, #0d2137, #061a2e); }
+.preview-bg.p2 { background: linear-gradient(135deg, #0f1e1a, #081510); }
+
+.preview-bg::before,
+.preview-bg::after { content: ''; position: absolute; border-radius: 50%; }
+
+.p1::before { width: 200px; height: 200px; background: rgba(0, 120, 255, 0.3); top: -60px; right: 40px; filter: blur(50px); }
+.p1::after  { width: 120px; height: 120px; background: rgba(0, 255, 180, 0.2); bottom: -20px; left: 30px; filter: blur(40px); }
+.p2::before { width: 200px; height: 200px; background: rgba(0, 255, 120, 0.2); top: -40px; left: 60px; filter: blur(60px); }
+.p2::after  { width: 100px; height: 100px; background: rgba(0, 200, 100, 0.2); bottom: 10px; right: 40px; filter: blur(30px); }
+
+/* Grid overlay on preview */
+.preview-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.project-card-body {
+  padding: 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent2);
+  background: rgba(123, 94, 167, 0.12);
+  border: 1px solid rgba(123, 94, 167, 0.25);
+  border-radius: 4px;
+  padding: 3px 10px;
+  letter-spacing: 0.05em;
+}
+
+.project-card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+
+.project-card-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.project-links { display: flex; gap: 12px; }
+
+.project-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.project-link:hover { color: var(--accent); }
+
+
+/* ── 18. Contact Section ── */
+#contact {
+  text-align: center;
+  padding: 140px 0;
+}
+
+.contact-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact-eyebrow::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--accent);
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+.contact-heading .hl {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-sub {
+  max-width: 500px;
+  margin: 0 auto 48px;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.contact-row svg  { color: var(--accent); flex-shrink: 0; }
+.contact-row a    { color: var(--text); transition: color 0.2s; }
+.contact-row a:hover { color: var(--accent); }
+
+/* Social icon buttons */
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.social-btn {
+  width: 46px; height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.social-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(0, 255, 180, 0.06);
+}
+
+
+/* ── 19. Footer ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-copy,
+.footer-made {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+.footer-made span { color: var(--accent); }
+
+
+/* ── 20. Scroll Reveal Animations ── */
+/* Base hidden state */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* JS adds .visible when element enters viewport */
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children — each child delays slightly more */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.reveal-stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay: 0.05s; }
+.reveal-stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay: 0.15s; }
+.reveal-stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay: 0.25s; }
+.reveal-stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay: 0.35s; }
+.reveal-stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay: 0.45s; }
+.reveal-stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay: 0.55s; }
+.reveal-stagger.visible > *:nth-child(7) { opacity:1; transform:none; transition-delay: 0.65s; }
+.reveal-stagger.visible > *:nth-child(8) { opacity:1; transform:none; transition-delay: 0.75s; }
+
+
+/* ── 21. Mobile Nav Drawer ── */
+.mobile-nav {
+  position: fixed;
+  top: 0; right: 0;
+  width: 300px;
+  height: 100vh;
+  background: var(--surface);
+  border-left: 1px solid rgba(0, 255, 180, 0.15);
+  z-index: 1100;
+  padding: 80px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  /* --- CLOSED STATE (three-layer hide) --- */
+  transform: translateX(110%);  /* slide off-screen          */
+  visibility: hidden;            /* remove from hit-testing    */
+  opacity: 0;
+  pointer-events: none;          /* belt-and-suspenders guard  */
+  transition:
+    transform   0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity     0.35s ease,
+    visibility  0s linear 0.4s;  /* delay hide until anim done */
+}
+
+/* --- OPEN STATE --- */
+.mobile-nav.open {
+  transform: translateX(0);
+  visibility: visible;
+  opacity: 1;
+  pointer-events: all;
+  transition:
+    transform  0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity    0.35s ease,
+    visibility 0s linear 0s;     /* show instantly on open     */
+}
+
+.mobile-nav a {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  transition: color 0.2s;
+  cursor: pointer !important;
+}
+
+.mobile-nav a:hover { color: var(--accent); }
+
+/* ✕ Close button */
+.mobile-nav-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 36px; height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer !important;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  z-index: 10;
+}
+
+.mobile-nav-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(0, 255, 180, 0.08);
+}
+
+/* Dark background overlay */
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1090;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.mobile-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+  transition: opacity 0.35s ease, visibility 0s linear 0s;
+}
+
+
+/* ── 22. Responsive Breakpoints ── */
+@media (max-width: 1024px) {
+  .hero-grid                     { grid-template-columns: 1fr; }
+  .hero-visual                   { display: none; }
+  #about .about-grid             { grid-template-columns: 1fr; gap: 48px; }
+  .projects-grid                 { grid-template-columns: 1fr 1fr; }
+  .project-card.featured         { grid-column: span 2; }
+  .certs-grid                    { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  nav                            { padding: 16px 24px; }
+  .nav-links, .nav-cta           { display: none; }
+  .nav-hamburger                 { display: flex; }
+  section                        { padding: 80px 0; }
+  .hero-stats                    { flex-wrap: wrap; gap: 24px; }
+  .projects-grid                 { grid-template-columns: 1fr; }
+  .project-card.featured         { grid-column: span 1; }
+  footer                         { flex-direction: column; text-align: center; }
+  .coding-banner                 { flex-direction: column; align-items: flex-start; }
+  .coding-platforms              { margin-left: 0; }
+}
+
+@media (max-width: 480px) {
+  .hero-title                    { font-size: 2.8rem; letter-spacing: -1px; }
+  .hero-actions                  { flex-direction: column; }
+  .btn-primary, .btn-secondary   { width: 100%; justify-content: center; }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ─── Decorative BG (aria-hidden — purely visual) ─── -->
+  <div class="grid-bg"   aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+  <div id="cursor-dot"   aria-hidden="true"></div>
+  <div id="cursor-ring"  aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════ -->
+  <nav id="mainNav" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">RS<span>.</span></a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="mailto:roshansaa2021@gmail.com" class="nav-cta">Hire Me</a>
+
+    <button class="nav-hamburger" id="navHamburger"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNav">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav drawer (JS toggles .open) -->
+  <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">✕</button>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certs</a>
+    <a href="#contact">Contact</a>
+    <a href="mailto:roshansaa2021@gmail.com" style="color:var(--accent)">Hire Me →</a>
+  </nav>
+
+  <main>
+
+    <!-- ════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════ -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+
+          <!-- Left: text -->
+          <div class="hero-content">
+            <div class="status-pill" role="status" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              Open to opportunities
+            </div>
+
+            <h1 class="hero-title" id="hero-heading">
+              <span class="name">Roshan Sah</span>
+              <span class="role">// Full-Stack Developer</span>
+            </h1>
+
+            <p class="hero-sub">
+              B.Tech CSE graduate passionate about building scalable web applications,
+              clean UIs, and robust backend systems. Experienced in Django, React,
+              and solving 500+ coding problems.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn-primary">
+                View Projects
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="mailto:roshansaa2021@gmail.com" class="btn-secondary">
+                Get In Touch
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M1 3h12v9H1V3zm0 0l6 5 6-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="hero-stats reveal-stagger" aria-label="Career highlights">
+              <div class="stat"><span class="stat-number">2</span><span class="stat-label">Internships</span></div>
+              <div class="stat"><span class="stat-number">2</span><span class="stat-label">Projects</span></div>
+              <div class="stat"><span class="stat-number">500+</span><span class="stat-label">Problems Solved</span></div>
+              <div class="stat"><span class="stat-number">3</span><span class="stat-label">Certifications</span></div>
+            </div>
+          </div>
+
+          <!-- Right: floating code card -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="code-card">
+              <div class="code-card-bar">
+                <span class="code-card-dot" style="background:#ff5f57"></span>
+                <span class="code-card-dot" style="background:#febc2e"></span>
+                <span class="code-card-dot" style="background:#28c840"></span>
+              </div>
+              <div class="code-card-body">
+<span class="cm">// roshan.config.js</span>
+<span class="kw">const</span> dev = {
+  name:      <span class="str">"Roshan Sah"</span>,
+  location:  <span class="str">"Greater Noida 🇮🇳"</span>,
+  education: <span class="str">"B.Tech CSE"</span>,
+  stack: [
+    <span class="str">"Django"</span>, <span class="str">"React"</span>,
+    <span class="str">"JavaScript"</span>, <span class="str">"Python"</span>,
+    <span class="str">"MongoDB"</span>, <span class="str">"MySQL"</span>,
+  ],
+  dsa:       <span class="str">"500+ problems ✅"</span>,
+  available: <span class="num">true</span>,
+};
+<span class="kw">export default</span> <span class="fn">dev</span>;
+              </div>
+            </div>
+            <div class="hero-badge">🎓 Parul University · CGPA 6.5</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         TECH MARQUEE  (items injected by script.js)
+    ════════════════════════════════════════ -->
+    <div class="marquee-section" aria-hidden="true" role="presentation">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         ABOUT
+    ════════════════════════════════════════ -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+
+          <!-- Left: bio -->
+          <div class="about-left reveal">
+            <p class="section-label">About Me</p>
+            <h2 class="about-heading" id="about-heading">
+              Code, craft, and<br/><span class="hl">problem-solving.</span>
+            </h2>
+            <p class="about-body">
+              I'm a Computer Science and Engineering graduate from Parul University (2021–2025)
+              based in Greater Noida, India. I love building things for the web — from responsive
+              front-ends to secure, data-driven backends.
+            </p>
+            <p class="about-body">
+              During my internships at Ajay Infotech and Aarksoft Webtech I worked on real-world
+              front-end and Django projects, integrating RESTful APIs and building user
+              authentication systems. Outside work I sharpen my DSA skills and join hackathons.
+            </p>
+            <p class="about-body">
+              Contact:
+              <a href="tel:+919836078687" style="color:var(--accent)">+91 98360 78687</a>
+              &nbsp;·&nbsp;
+              <a href="mailto:roshansaa2021@gmail.com" style="color:var(--accent)">roshansaa2021@gmail.com</a>
+            </p>
+            <ul class="skills-list reveal-stagger" aria-label="Core technologies">
+              <li><span class="skill-chip">JavaScript</span></li>
+              <li><span class="skill-chip">React</span></li>
+              <li><span class="skill-chip">Node.js</span></li>
+              <li><span class="skill-chip">Python</span></li>
+              <li><span class="skill-chip">Django</span></li>
+              <li><span class="skill-chip">HTML / CSS</span></li>
+              <li><span class="skill-chip">Bootstrap</span></li>
+              <li><span class="skill-chip">MongoDB</span></li>
+              <li><span class="skill-chip">MySQL</span></li>
+              <li><span class="skill-chip">Java</span></li>
+              <li><span class="skill-chip">C++</span></li>
+              <li><span class="skill-chip">SQL</span></li>
+            </ul>
+          </div>
+
+          <!-- Right: education + timeline -->
+          <div class="about-right reveal">
+            <p class="section-label">Education</p>
+            <div class="edu-card">
+              <p class="edu-period">2021 — 2025</p>
+              <h3 class="edu-degree">B.Tech in Computer Science &amp; Engineering</h3>
+              <p class="edu-uni">Parul University, Vadodara, Gujarat</p>
+              <div class="edu-meta">
+                <span class="edu-badge cgpa">CGPA: 6.5</span>
+                <span class="edu-badge loc">📍 Vadodara, GJ</span>
+              </div>
+              <p style="font-size:.82rem;color:var(--text-muted);margin-top:12px;">
+                Coursework: OOPs · Computer Networks · Cloud Computing · Software Engineering · DBMS
+              </p>
+            </div>
+
+            <p class="section-label" style="margin-top:8px">Experience</p>
+            <ol class="timeline" aria-label="Work experience">
+              <li class="timeline-item">
+                <p class="timeline-period">Nov 2024 — Mar 2025</p>
+                <h3 class="timeline-role">Django Intern</h3>
+                <p class="timeline-company">Aarksoft Webtech</p>
+                <ul class="timeline-desc">
+                  <li>Developed and maintained web applications using Django and Python.</li>
+                  <li>Built secure backend modules: user authentication, form handling, RESTful APIs.</li>
+                </ul>
+              </li>
+              <li class="timeline-item">
+                <p class="timeline-period">May 2024 — Jun 2024</p>
+                <h3 class="timeline-role">Front-End Developer Intern</h3>
+                <p class="timeline-company">Ajay Infotech</p>
+                <ul class="timeline-desc">
+                  <li>Designed responsive UIs using HTML, CSS, and JavaScript.</li>
+                  <li>Integrated front-end with RESTful APIs to dynamically render data.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         SKILLS
+    ════════════════════════════════════════ -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+
+        <div class="skills-header reveal">
+          <p class="section-label" style="justify-content:center">Tech Stack</p>
+          <h2 class="skills-heading" id="skills-heading">What I Work With</h2>
+        </div>
+
+        <!-- data-width = target scaleX (0.0–1.0), animated by script.js -->
+        <div class="skills-grid reveal-stagger">
+          <div class="skill-card">
+            <div class="skill-card-icon">⚛️</div>
+            <div class="skill-card-name">React</div>
+            <div class="skill-card-sub">Frontend Framework</div>
+            <div class="skill-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="React 80%">
+              <div class="skill-bar-fill" data-width="0.80"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon">🟨</div>
+            <div class="skill-card-name">JavaScript</div>
+            <div class="skill-card-sub">Language</div>
+            <div class="skill-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript 85%">
+              <div class="skill-bar-fill" data-width="0.85"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon">🐍</div>
+            <div class="skill-card-name">Python / Django</div>
+            <div class="skill-card-sub">Backend</div>
+            <div class="skill-bar" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Python 82%">
+              <div class="skill-bar-fill" data-width="0.82"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon">☕</div>
+            <div class="skill-card-name">Java</div>
+            <div class="skill-card-sub">Language / DSA</div>
+            <div class="skill-bar" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Java 78%">
+              <div class="skill-bar-fill" data-width="0.78"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon">🌐</div>
+            <div class="skill-card-name">HTML / CSS</div>
+            <div class="skill-card-sub">Markup &amp; Styling</div>
+            <div class="skill-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="HTML/CSS 90%">
+              <div class="skill-bar-fill" data-width="0.90"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon">🗄️</div>
+            <div class="skill-card-name">MongoDB / MySQL</div>
+            <div class="skill-card-sub">Databases</div>
+            <div class="skill-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Databases 75%">
+              <div class="skill-bar-fill" data-width="0.75"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon">🚀</div>
+            <div class="skill-card-name">Bootstrap</div>
+            <div class="skill-card-sub">CSS Framework</div>
+            <div class="skill-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Bootstrap 85%">
+              <div class="skill-bar-fill" data-width="0.85"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-icon">⚡</div>
+            <div class="skill-card-name">C++</div>
+            <div class="skill-card-sub">Language / DSA</div>
+            <div class="skill-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="C++ 75%">
+              <div class="skill-bar-fill" data-width="0.75"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="coding-banner reveal">
+          <div class="coding-banner-icon">💻</div>
+          <div class="coding-banner-text">
+            <h4>500+ Problems Solved</h4>
+            <p>Consistently practising DSA across competitive platforms to sharpen problem-solving skills.</p>
+          </div>
+          <div class="coding-platforms">
+            <span class="platform-pill">LeetCode</span>
+            <span class="platform-pill">Codeforces</span>
+            <span class="platform-pill">GeeksforGeeks</span>
+            <span class="platform-pill">HackerRank</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         PROJECTS
+    ════════════════════════════════════════ -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="projects-header">
+          <div class="reveal">
+            <p class="section-label">Work</p>
+            <h2 class="projects-heading" id="projects-heading">Selected Projects</h2>
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+             class="view-all-link reveal">View All on GitHub →</a>
+        </div>
+
+        <div class="projects-grid reveal-stagger">
+
+          <!-- Project 1 — Featured -->
+          <article class="project-card featured" aria-labelledby="proj1-title">
+            <div class="project-card-preview">
+              <div class="preview-bg p1">
+                <div class="preview-grid" aria-hidden="true"></div>
+                <div aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 40px;">
+                  <div style="flex:1;height:80px;background:rgba(0,255,120,.1);border:1px solid rgba(0,255,120,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.65rem;color:rgba(255,255,255,.5);">User Prefs</div>
+                  <div style="color:rgba(0,255,180,.4)">→</div>
+                  <div style="flex:1;height:80px;background:rgba(0,120,255,.15);border:1px solid rgba(0,120,255,.25);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.65rem;color:rgba(255,255,255,.5);">ML Engine</div>
+                  <div style="color:rgba(0,255,180,.4)">→</div>
+                  <div style="flex:1;height:80px;background:rgba(123,94,167,.15);border:1px solid rgba(123,94,167,.25);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.65rem;color:rgba(255,255,255,.5);">🎵 Results</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-tags">
+                <span class="project-tag">HTML/CSS</span>
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Machine Learning</span>
+                <span class="project-tag">MongoDB</span>
+              </div>
+              <h3 class="project-card-title" id="proj1-title">🎵 Music Recommendation System</h3>
+              <p class="project-card-desc">
+                A full-stack web app that recommends music based on user preferences and song metadata.
+                Implemented a content-based filtering model for personalised recommendations, with
+                a MongoDB backend storing song data and user profiles.
+              </p>
+              <div class="project-card-footer">
+                <div class="project-links">
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    GitHub
+                  </a>
+                </div>
+                <span style="font-family:var(--font-mono);font-size:.7rem;color:var(--text-muted)">2023 – 2024</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card" aria-labelledby="proj2-title">
+            <div class="project-card-preview">
+              <div class="preview-bg p2">
+                <div class="preview-grid" aria-hidden="true"></div>
+                <div aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:1.6rem;color:rgba(0,255,120,.25);">🛒</div>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-tags">
+                <span class="project-tag">HTML/CSS</span>
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">Bootstrap</span>
+                <span class="project-tag">JWT Auth</span>
+              </div>
+              <h3 class="project-card-title" id="proj2-title">🛒 E-Commerce Website</h3>
+              <p class="project-card-desc">
+                Full-featured e-commerce platform with product listing, shopping cart, and order
+                management. Implemented secure authentication using JWT/session-based login.
+              </p>
+              <div class="project-card-footer">
+                <div class="project-links">
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    GitHub
+                  </a>
+                </div>
+                <span style="font-family:var(--font-mono);font-size:.7rem;color:var(--text-muted)">2025</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         CERTIFICATIONS
+    ════════════════════════════════════════ -->
+    <section id="certifications" aria-labelledby="certs-heading">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label">Achievements</p>
+          <h2 class="certs-heading" id="certs-heading">Certifications</h2>
+        </div>
+        <div class="certs-grid reveal-stagger">
+          <div class="cert-card">
+            <div class="cert-icon">🏅</div>
+            <div class="cert-body"><h4>Software Engineering</h4><p>NPTEL · Government of India</p></div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">📊</div>
+            <div class="cert-body"><h4>Data Analytics with Python</h4><p>NPTEL · Government of India</p></div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">☕</div>
+            <div class="cert-body"><h4>Java Programming</h4><p>Udemy</p></div>
+          </div>
+        </div>
+        <div class="coding-banner reveal" style="margin-top:40px">
+          <div class="coding-banner-icon">🏆</div>
+          <div class="coding-banner-text">
+            <h4>Extracurricular Activities</h4>
+            <p>Participated in coding competitions &amp; hackathons · Volunteered in college fests &amp; cultural events · Experienced in event coordination &amp; team management.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         CONTACT
+    ════════════════════════════════════════ -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="reveal">
+          <p class="contact-eyebrow">Contact</p>
+          <h2 class="contact-heading" id="contact-heading">
+            Let's build something<br/><span class="hl">extraordinary.</span>
+          </h2>
+          <p class="contact-sub">
+            I'm actively looking for full-time roles and freelance projects.
+            Feel free to reach out — I reply within 24 hours.
+          </p>
+          <div class="contact-details">
+            <div class="contact-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
+              <a href="mailto:roshansaa2021@gmail.com">roshansaa2021@gmail.com</a>
+            </div>
+            <div class="contact-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+              <a href="tel:+919836078687">+91 98360 78687</a>
+            </div>
+            <div class="contact-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Gaur Yamuna City, Greater Noida, India 🇮🇳</span>
+            </div>
+          </div>
+          <div class="social-row" aria-label="Social profiles">
+            <a href="https://linkedin.com/in/roshan-sah-560803294" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="mailto:roshansaa2021@gmail.com" class="social-btn" aria-label="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <span class="footer-copy">© 2025 Roshan Sah. All rights reserved.</span>
+    <span class="footer-made">Crafted with <span>♥</span> &amp; <span>☕</span></span>
+  </footer>
+
+  <script>
+/**
+ * ============================================================
+ * script.js — Roshan Sah Portfolio
+ *
+ * Table of Contents:
+ *   1. Custom Cursor         — smooth neon dot + trailing ring
+ *   2. Mobile Navigation     — open / close slide-in drawer
+ *   3. Marquee Builder       — populate scrolling tech strip
+ *   4. Scroll Reveal         — IntersectionObserver fade-ins
+ *   5. Skill Bar Animations  — triggered when #skills enters view
+ *   6. Active Nav Highlight  — highlight link for current section
+ *   7. Navbar Scroll State   — increase opacity on scroll
+ * ============================================================
+ */
+
+
+/* ────────────────────────────────────────────────────────────
+   1. CUSTOM CURSOR
+   A small dot that snaps to the mouse, plus a larger ring that
+   follows with a smooth lag using linear interpolation (lerp).
+──────────────────────────────────────────────────────────── */
+(function initCursor() {
+
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+
+  if (!dot || !ring) return;
+
+  let mouseX = 0, mouseY = 0;   // real mouse position
+  let ringX  = 0, ringY  = 0;   // ring's current rendered position
+
+  /* Track mouse — dot snaps instantly */
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.left = mouseX + 'px';
+    dot.style.top  = mouseY + 'px';
+  });
+
+  /* Animate ring with lerp for a silky trailing feel */
+  (function lerpLoop() {
+    const speed = 0.12;           // 0 = no movement, 1 = instant snap
+    ringX += (mouseX - ringX) * speed;
+    ringY += (mouseY - ringY) * speed;
+    ring.style.left = ringX + 'px';
+    ring.style.top  = ringY + 'px';
+    requestAnimationFrame(lerpLoop);
+  })();
+
+  /* Grow ring when hovering interactive elements */
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.closest('a, button')) {
+      ring.style.width       = '56px';
+      ring.style.height      = '56px';
+      ring.style.borderColor = 'var(--accent)';
+    }
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    if (e.target.closest('a, button')) {
+      ring.style.width       = '36px';
+      ring.style.height      = '36px';
+      ring.style.borderColor = 'rgba(0,255,180,0.5)';
+    }
+  });
+
+  /* Hide cursor elements when mouse leaves the browser window */
+  document.addEventListener('mouseleave', () => {
+    dot.style.opacity  = '0';
+    ring.style.opacity = '0';
+  });
+
+  document.addEventListener('mouseenter', () => {
+    dot.style.opacity  = '1';
+    ring.style.opacity = '1';
+  });
+
+})();
+
+
+/* ────────────────────────────────────────────────────────────
+   2. MOBILE NAVIGATION DRAWER
+   Hamburger opens a slide-in panel.
+   Close via: ✕ button, dark overlay tap, or Escape key.
+   Uses three-layer hiding (visibility + opacity + translateX)
+   so the drawer is fully inert when closed.
+──────────────────────────────────────────────────────────── */
+(function initMobileNav() {
+
+  const hamburger = document.getElementById('navHamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  const overlay   = document.getElementById('mobileOverlay');
+  const closeBtn  = document.getElementById('mobileNavClose');
+
+  if (!hamburger || !mobileNav) return;
+
+  /** Open the slide-in drawer */
+  function openNav() {
+    mobileNav.classList.add('open');
+    overlay.classList.add('open');
+    mobileNav.setAttribute('aria-hidden', 'false');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden'; // prevent background scroll
+  }
+
+  /** Close the slide-in drawer */
+  function closeNav() {
+    mobileNav.classList.remove('open');
+    overlay.classList.remove('open');
+    mobileNav.setAttribute('aria-hidden', 'true');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';       // restore background scroll
+  }
+
+  /* Event listeners */
+  hamburger.addEventListener('click', openNav);
+  closeBtn.addEventListener('click',  closeNav);
+  overlay.addEventListener('click',   closeNav);
+
+  /* Close when a nav link is tapped (smooth scroll will handle the rest) */
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeNav);
+  });
+
+  /* Allow keyboard users to close with Escape */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeNav();
+  });
+
+})();
+
+
+/* ────────────────────────────────────────────────────────────
+   3. MARQUEE BUILDER
+   Injects tech-stack items into the scrolling strip.
+   Items are duplicated (×2) so the CSS marquee animation
+   loops seamlessly without a visible jump.
+──────────────────────────────────────────────────────────── */
+(function buildMarquee() {
+
+  const track = document.getElementById('marqueeTrack');
+  if (!track) return;
+
+  /* Real skills from Roshan's resume */
+  const techs = [
+    'JavaScript', 'React', 'Python', 'Django',
+    'HTML / CSS', 'Bootstrap', 'MongoDB', 'MySQL',
+    'Java', 'C++', 'Node.js', 'SQL',
+    'REST APIs', 'Git', 'VS Code', 'Machine Learning',
+  ];
+
+  /*
+   * Render two identical copies so the second set fills the gap
+   * as the first set scrolls fully off screen — looks infinite.
+   */
+  [1, 2].forEach(() => {
+    techs.forEach((tech) => {
+      const span       = document.createElement('span');
+      span.className   = 'marquee-item';
+      span.textContent = tech;
+      track.appendChild(span);
+    });
+  });
+
+})();
+
+
+/* ────────────────────────────────────────────────────────────
+   4. SCROLL REVEAL (IntersectionObserver)
+   Adds the `.visible` class to any element with `.reveal`
+   or `.reveal-stagger` when it enters the viewport.
+   Each element is observed only once (animation fires once).
+──────────────────────────────────────────────────────────── */
+(function initReveal() {
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // fire only once
+        }
+      });
+    },
+    {
+      threshold:   0.12,              // trigger at 12% visible
+      rootMargin: '0px 0px -40px 0px', // slight bottom offset
+    }
+  );
+
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach((el) => {
+    observer.observe(el);
+  });
+
+})();
+
+
+/* ────────────────────────────────────────────────────────────
+   5. SKILL BAR ANIMATIONS
+   When #skills scrolls into view, each `.skill-bar-fill` is
+   scaled from 0 → its `data-width` value, staggered 80 ms
+   per bar for a cascading waterfall effect.
+──────────────────────────────────────────────────────────── */
+(function initSkillBars() {
+
+  const skillsSection = document.getElementById('skills');
+  if (!skillsSection) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+
+          const bars = document.querySelectorAll('.skill-bar-fill');
+          bars.forEach((bar, index) => {
+            const targetWidth = parseFloat(bar.dataset.width) || 0;
+
+            /* Stagger each bar by 80 ms */
+            setTimeout(() => {
+              bar.style.transform = `scaleX(${targetWidth})`;
+            }, index * 80);
+          });
+
+          observer.unobserve(entry.target); // animate once
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  observer.observe(skillsSection);
+
+})();
+
+
+/* ────────────────────────────────────────────────────────────
+   6. ACTIVE NAV LINK HIGHLIGHT
+   Watches which section is centred in the viewport and adds
+   `.active` to the matching desktop nav link.
+──────────────────────────────────────────────────────────── */
+(function initActiveNav() {
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  /** Toggle `.active` on the link matching the visible section */
+  function setActiveLink(sectionId) {
+    navLinks.forEach((link) => {
+      link.classList.toggle(
+        'active',
+        link.getAttribute('href') === '#' + sectionId
+      );
+    });
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveLink(entry.target.id);
+        }
+      });
+    },
+    {
+      /* Trigger when a section is in the middle band of the viewport */
+      rootMargin: '-40% 0px -55% 0px',
+    }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+
+})();
+
+
+/* ────────────────────────────────────────────────────────────
+   7. NAVBAR SCROLL STATE
+   Once the user scrolls more than 60 px, the navbar gets a
+   more opaque background and a subtle bottom shadow for
+   better readability over content.
+──────────────────────────────────────────────────────────── */
+(function initNavScroll() {
+
+  const nav = document.getElementById('mainNav');
+  if (!nav) return;
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      const scrolled = window.scrollY > 60;
+      nav.style.background = scrolled
+        ? 'rgba(5, 8, 16, 0.96)'
+        : 'rgba(5, 8, 16, 0.7)';
+      nav.style.boxShadow = scrolled
+        ? '0 1px 0 rgba(255, 255, 255, 0.06)'
+        : 'none';
+    },
+    { passive: true } // passive = better scroll performance
+  );
+
+})();
+
+  </script>
+
+</body>
+</html>
